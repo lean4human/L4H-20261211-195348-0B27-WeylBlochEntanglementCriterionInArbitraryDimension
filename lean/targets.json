@@ -24,6 +24,30 @@
           "value": "此题询问在每个局域维数下，完整 Weyl–Bloch 系数的模之和能否确证某些态具有纠缠。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest dimension is two. Index addition in the Weyl shift is modulo the dimension. Equality at the threshold does not trigger the strict implication, and the empty convex family fails normalization.",
+        "correspondence": {
+          "conclusion": "The implication concludes entanglement, written as nonseparability of the density matrix. The proposition also requires at least one density matrix above the same threshold.",
+          "correspondence": "The frozen manuscript and both publication translations put the dimension before the threshold, preserve the full range of Weyl indices, and give the same implication and witness as the Lean proposition.",
+          "definitions": "Section Two defines density and separability. Section Three fixes equal local dimensions and the Weyl convention. Equation Sixteen and its following text give the full trace-paired coefficient vector.",
+          "hypotheses": "Each common dimension is an integer at least two. In the sufficient implication the input is a positive semidefinite complex matrix with trace one, and the full norm strictly exceeds the real threshold for that dimension.",
+          "reviewer": "site-review-YuVwWvdO1kg49t6vSBlqfHYAf1ETIooJR3RCXXeRQWo",
+          "scope": "The source asks about general states of equal local dimension. The frozen target makes the intended threshold form and its nonvacuity explicit. The paper motivates it with Bell-diagonal states and Trureturing gives the case of local dimension three.",
+          "source_statement": "Section Six, page ten, of arXiv version two poses an open problem about an entrywise Bloch one-norm entanglement criterion for general bipartite qudit states analogous to Theorem Four dot One."
+        },
+        "dependencies": "The proposition uses Mathlib matrix positive semidefiniteness, finite sums, complex exponential, trace, adjoint, complex modulus and Kronecker products. Its scope does not rely on the recorded two-qutrit result.",
+        "domains": "The local indices are the finite set of size given by the dimension. Bipartite matrices have ordered pairs of those indices. Local convex weights and the threshold are real.",
+        "evidence": {
+          "audit_sha256": "90e1214c40c264115c82f8c1e4a67d1681cf6c39b033a5ca2df610844784406e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5015e611210a8334e4248eeb4637da9f6fc0c414fb3b72a5c26c000644d09235"
+        },
+        "nonvacuity": "The paper discusses the ineffectiveness of the naive cubic threshold. The frozen proposition requires a genuine density matrix above the chosen threshold in each dimension.",
+        "preparer": "site-publication-6af6239e9b705814466a01d3e375351af4100f74",
+        "reviewer": "site-review-YuVwWvdO1kg49t6vSBlqfHYAf1ETIooJR3RCXXeRQWo",
+        "source_sha256": "ef595ca53f2296c4847219fb0444a3df3991f1f8e532956df224e67af0227bf4",
+        "target_digest": "0a4ed4839d772e0d8c786ba9a17f97941abcba4a0cb155b48f17e4f599be0b59"
+      },
       "source": {
         "authors": [
           "Tobias C. Sutter",
@@ -36,7 +60,7 @@
         "revision": "6af6239e9b705814466a01d3e375351af4100f74",
         "sha256": "ef595ca53f2296c4847219fb0444a3df3991f1f8e532956df224e67af0227bf4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0a4ed4839d772e0d8c786ba9a17f97941abcba4a0cb155b48f17e4f599be0b59"
     }
   }

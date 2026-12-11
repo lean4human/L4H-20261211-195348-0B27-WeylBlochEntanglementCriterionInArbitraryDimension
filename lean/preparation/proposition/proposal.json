@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 2$, does there exist a real threshold $c_d$ satisfying both conditions below?",
+      "id": "dimension",
+      "lean_fragment": "  ∀ d : ℕ, 2 ≤ d →\n    let LocalMatrix := Matrix (Fin d) (Fin d) ℂ\n    let BipartiteMatrix := Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal D_d$ be the set of density matrices on $\\mathbb C^d\\otimes\\mathbb C^d$. A density matrix is positive semidefinite and has trace one.",
+      "id": "density",
+      "lean_fragment": "    let LocalMatrix := Matrix (Fin d) (Fin d) ℂ\n    let BipartiteMatrix := Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ\n    let isDensity (ι : Type) [Fintype ι] [DecidableEq ι] (ρ : Matrix ι ι ℂ) : Prop :=\n      ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathrm{Sep}_d\\subseteq\\mathcal D_d$ consist of the states that are finite convex combinations $\\rho=\\sum_{s=1}^m p_s\\,\\sigma_s\\otimes\\tau_s$, where $p_s\\ge 0$, $\\sum_{s=1}^m p_s=1$, and $\\sigma_s,\\tau_s$ are density matrices on $\\mathbb C^d$.",
+      "id": "separability",
+      "lean_fragment": "    let isSeparable (ρ : BipartiteMatrix) : Prop :=\n      ∃ (m : ℕ) (p : Fin m → ℝ) (σ τ : Fin m → LocalMatrix),\n        (∀ s : Fin m, 0 ≤ p s ∧ isDensity (Fin d) (σ s) ∧ isDensity (Fin d) (τ s)) ∧\n        (∑ s : Fin m, p s) = 1 ∧\n        ρ = ∑ s : Fin m, (p s : ℂ) • (σ s ⊗ₖ τ s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\omega_d=e^{2\\pi\\mathrm{i}/d}$ and let $\\{|q\\rangle\\}_{q=0}^{d-1}$ be the computational basis. For $k,l\\in\\{0,\\ldots,d-1\\}$ define\n$$\nW_{k,l}=\\sum_{q=0}^{d-1}\\omega_d^{qk}|q\\rangle\\langle q+l|,\n$$\nwith $q+l$ taken modulo $d$.",
+      "id": "weyl",
+      "lean_fragment": "    let omega : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n    let weyl (k l : Fin d) : LocalMatrix :=\n      fun q r => if r.val = (q.val + l.val) % d then omega ^ (q.val * k.val) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Using all $d^4$ coefficients, including the identity coefficient, define\n$$\n\\beta_{ij,kl}(\\rho)=\\operatorname{Tr}\\!\\left(\\rho(W_{i,j}\\otimes W_{k,l})^\\dagger\\right),\n\\qquad\nL_d(\\rho)=\\sum_{i,j,k,l=0}^{d-1}|\\beta_{ij,kl}(\\rho)|.\n$$",
+      "id": "full-bloch-norm",
+      "lean_fragment": "    let blochNorm (ρ : BipartiteMatrix) : ℝ :=\n      ∑ i : Fin d, ∑ j : Fin d, ∑ k : Fin d, ∑ l : Fin d,\n        ‖(ρ * (weyl i j ⊗ₖ weyl k l)ᴴ).trace‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\forall \\rho\\in\\mathcal D_d,\\quad L_d(\\rho)>c_d\\ \\Longrightarrow\\ \\rho\\notin\\mathrm{Sep}_d.\n$$",
+      "id": "soundness",
+      "lean_fragment": "    ∃ c : ℝ,\n      (∀ ρ : BipartiteMatrix,\n        isDensity (Fin d × Fin d) ρ → c < blochNorm ρ → ¬ isSeparable ρ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\exists \\rho\\in\\mathcal D_d,\\quad L_d(\\rho)>c_d.\n$$",
+      "id": "strict-witness",
+      "lean_fragment": "      (∃ ρ : BipartiteMatrix, isDensity (Fin d × Fin d) ρ ∧ c < blochNorm ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6af6239e9b705814466a01d3e375351af4100f74",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the density-matrix domain, the full coefficient norm and the finite convex definition of separability. It asks for a real threshold in each dimension with both a sound implication and a density matrix that strictly exceeds it.",
+      "credit": "Tobias C. Sutter, Christopher Popp, and Beatrix C. Hiesmayr pose the question in Section Six of the source and prove the motivating Bell-diagonal criterion in Section Four. Trureturing establishes the sharp separable bound and a strict violation in local dimension three.",
+      "motivation": "The paper asks whether the sum of the moduli of all Weyl–Bloch coefficients can certify entanglement for general bipartite density matrices in every common local dimension. A useful threshold must be strictly exceeded by a physical state.",
+      "statement": "For every integer $d\\ge 2$, does there exist a real threshold $c_d$ satisfying both conditions below?\n\n$$\n\\forall \\rho\\in\\mathcal D_d,\\quad L_d(\\rho)>c_d\\ \\Longrightarrow\\ \\rho\\notin\\mathrm{Sep}_d.\n$$\n\n$$\n\\exists \\rho\\in\\mathcal D_d,\\quad L_d(\\rho)>c_d.\n$$",
+      "title": "Can the Weyl–Bloch one-norm detect entanglement in arbitrary local dimension?"
+    },
+    "zh": {
+      "contribution": "形式化明确了密度矩阵的定义域、完整的逐项一范数，以及以有限凸组合定义的可分性。它要求每个维数都有一个实数阈值，使严格超阈值可以确证纠缠，并且确有密度矩阵严格超阈值。",
+      "credit": "Tobias C. Sutter、Christopher Popp 和 Beatrix C. Hiesmayr 在第六节提出问题，并在第四节证明作为动机的 Bell 对角态判据。Trureturing 证明了局域维数三的最佳可分上界和严格违反。",
+      "motivation": "原论文询问，在每个共同局域维数下，是否能用完整 Weyl–Bloch 系数的模之和为一般双体密度矩阵提供充分纠缠判据。有效的阈值须能被该维数中的物理态严格超过。",
+      "statement": "对每个整数 $d\\ge 2$，是否存在一个实数阈值 $c_d$，使以下两个条件同时成立？\n\n$$\n\\forall \\rho\\in\\mathcal D_d,\\quad L_d(\\rho)>c_d\\ \\Longrightarrow\\ \\rho\\notin\\mathrm{Sep}_d.\n$$\n\n$$\n\\exists \\rho\\in\\mathcal D_d,\\quad L_d(\\rho)>c_d.\n$$",
+      "title": "Weyl–Bloch 一范数能否在任意局域维数下检测纠缠？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-195348-0B27-WeylBlochEntanglementCriterionInArbitraryDimension",
+  "review_scope": {
+    "boundary_cases": "The smallest dimension is two. Index addition in the Weyl shift is modulo the dimension. Equality at the threshold does not trigger the strict implication, and the empty convex family fails normalization.",
+    "correspondence": {
+      "conclusion": "The implication concludes entanglement, written as nonseparability of the density matrix. The proposition also requires at least one density matrix above the same threshold.",
+      "correspondence": "The frozen manuscript and both publication translations put the dimension before the threshold, preserve the full range of Weyl indices, and give the same implication and witness as the Lean proposition.",
+      "definitions": "Section Two defines density and separability. Section Three fixes equal local dimensions and the Weyl convention. Equation Sixteen and its following text give the full trace-paired coefficient vector.",
+      "hypotheses": "Each common dimension is an integer at least two. In the sufficient implication the input is a positive semidefinite complex matrix with trace one, and the full norm strictly exceeds the real threshold for that dimension.",
+      "reviewer": "site-review-YuVwWvdO1kg49t6vSBlqfHYAf1ETIooJR3RCXXeRQWo",
+      "scope": "The source asks about general states of equal local dimension. The frozen target makes the intended threshold form and its nonvacuity explicit. The paper motivates it with Bell-diagonal states and Trureturing gives the case of local dimension three.",
+      "source_statement": "Section Six, page ten, of arXiv version two poses an open problem about an entrywise Bloch one-norm entanglement criterion for general bipartite qudit states analogous to Theorem Four dot One."
+    },
+    "dependencies": "The proposition uses Mathlib matrix positive semidefiniteness, finite sums, complex exponential, trace, adjoint, complex modulus and Kronecker products. Its scope does not rely on the recorded two-qutrit result.",
+    "domains": "The local indices are the finite set of size given by the dimension. Bipartite matrices have ordered pairs of those indices. Local convex weights and the threshold are real.",
+    "nonvacuity": "The paper discusses the ineffectiveness of the naive cubic threshold. The frozen proposition requires a genuine density matrix above the chosen threshold in each dimension.",
+    "preparer": "site-publication-6af6239e9b705814466a01d3e375351af4100f74",
+    "reviewer": "site-review-YuVwWvdO1kg49t6vSBlqfHYAf1ETIooJR3RCXXeRQWo",
+    "source_sha256": "ef595ca53f2296c4847219fb0444a3df3991f1f8e532956df224e67af0227bf4",
+    "target_digest": "0a4ed4839d772e0d8c786ba9a17f97941abcba4a0cb155b48f17e4f599be0b59"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tobias C. Sutter",
+      "Christopher Popp",
+      "Beatrix C. Hiesmayr"
+    ],
+    "locator": "Section Six, page ten, the paragraph beginning “Going forward”. Section Two defines separability. Equation Seven defines the Weyl operators. Equation Sixteen gives the full coefficient expansion. Theorem Four dot One gives the motivating criterion.",
+    "path": "README.md",
+    "prior_credit": "The authors pose the general question and prove the motivating criterion for Bell-diagonal states. Trureturing proves the two-qutrit case for general density matrices.",
+    "revision": "6af6239e9b705814466a01d3e375351af4100f74",
+    "sha256": "ef595ca53f2296c4847219fb0444a3df3991f1f8e532956df224e67af0227bf4"
+  },
+  "source_digest": "ef595ca53f2296c4847219fb0444a3df3991f1f8e532956df224e67af0227bf4",
+  "sources": {
+    "README.md": {
+      "sha256": "ef595ca53f2296c4847219fb0444a3df3991f1f8e532956df224e67af0227bf4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Kronecker\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    let LocalMatrix := Matrix (Fin d) (Fin d) ℂ\n    let BipartiteMatrix := Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ\n    let isDensity (ι : Type) [Fintype ι] [DecidableEq ι] (ρ : Matrix ι ι ℂ) : Prop :=\n      ρ.PosSemidef ∧ ρ.trace = 1\n    let omega : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n    let weyl (k l : Fin d) : LocalMatrix :=\n      fun q r => if r.val = (q.val + l.val) % d then omega ^ (q.val * k.val) else 0\n    let blochNorm (ρ : BipartiteMatrix) : ℝ :=\n      ∑ i : Fin d, ∑ j : Fin d, ∑ k : Fin d, ∑ l : Fin d,\n        ‖(ρ * (weyl i j ⊗ₖ weyl k l)ᴴ).trace‖\n    let isSeparable (ρ : BipartiteMatrix) : Prop :=\n      ∃ (m : ℕ) (p : Fin m → ℝ) (σ τ : Fin m → LocalMatrix),\n        (∀ s : Fin m, 0 ≤ p s ∧ isDensity (Fin d) (σ s) ∧ isDensity (Fin d) (τ s)) ∧\n        (∑ s : Fin m, p s) = 1 ∧\n        ρ = ∑ s : Fin m, (p s : ℂ) • (σ s ⊗ₖ τ s)\n    ∃ c : ℝ,\n      (∀ ρ : BipartiteMatrix,\n        isDensity (Fin d × Fin d) ρ → c < blochNorm ρ → ¬ isSeparable ρ) ∧\n      (∃ ρ : BipartiteMatrix, isDensity (Fin d × Fin d) ρ ∧ c < blochNorm ρ)\n",
+    "state": "preparing",
+    "target_digest": "0a4ed4839d772e0d8c786ba9a17f97941abcba4a0cb155b48f17e4f599be0b59"
+  },
+  "target_id": "proposition"
+}

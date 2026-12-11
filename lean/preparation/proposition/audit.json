@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. The premise excludes dimensions zero and one and permits both prime and composite dimensions.",
+      "clause": "dimension",
+      "conclusion": "The proposition asks for one real threshold per dimension, shared by the soundness and strict-exceedance conditions.",
+      "definitions": "The matrix row and column types are indexed by a pair of basis labels from the same finite index set.",
+      "dependencies": "The index representation uses finite products and natural numbers. It requires no arithmetic hypothesis on the dimension beyond the lower bound.",
+      "hypotheses": "The only dimension constraint is the stated lower bound. The two local spaces have equal dimension as in Section Three.",
+      "nonvacuity": "The density-matrix domain exists in every allowed dimension. Existence of a state exceeding the threshold is a separate conjunct.",
+      "quantifiers": "Every integer at least two is represented by a natural number with the same lower bound. The real threshold is quantified within that dimension.",
+      "scope_and_credit": "Section Six asks about general bipartite qudit states in the equal-local-dimension convention of Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient and mixed density matrices are allowed. Trace one excludes the zero matrix, and semidefiniteness permits zero eigenvalues.",
+      "clause": "density",
+      "conclusion": "The density predicate gives the domain of both the implication and its strict-exceedance witness, and restricts the local factors.",
+      "definitions": "Positive semidefiniteness and trace one in the complex matrix algebra are the two conditions stated in Section Two.",
+      "dependencies": "The frozen text uses Mathlib matrix positive semidefiniteness and trace on finite bases. The definition requires no solution theorem.",
+      "hypotheses": "Global and local matrices are square and complex, with the product-space and local-space indices fixed by the dimension.",
+      "nonvacuity": "Normalized identities give density matrices on the indicated spaces. The target additionally asks for a state above the chosen threshold.",
+      "quantifiers": "The density predicate is applied to the product index type for global states and the single finite index type for local states.",
+      "scope_and_credit": "The opening definitions in Section Two of Sutter, Popp, and Hiesmayr specify both the global and the local density matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weight condition rules out the empty sum. A single term of weight one includes product states, and individual weights may vanish.",
+      "clause": "separability",
+      "conclusion": "The state is separable exactly when its matrix admits the stated weighted sum of tensor products.",
+      "definitions": "The sum is a finite convex combination of Kronecker products of local density matrices. Real weights act by complex scalar multiplication.",
+      "dependencies": "Finite summation, complex scalar multiplication and the Kronecker product express the Section Two definition directly.",
+      "hypotheses": "Every local factor is positive semidefinite with trace one, every weight is nonnegative, and the weights sum to one.",
+      "nonvacuity": "Products of two local density matrices give examples with one term, so the separable class used for soundness is nonempty.",
+      "quantifiers": "A natural number counts the terms, and the weights and two local matrix families are indexed by the same finite set.",
+      "scope_and_credit": "Section Two supplies the separability definition and its complement among density matrices. The same definition applies in every local dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero labels give the identity Weyl operator. The shift wraps at the dimension, including for composite dimensions.",
+      "clause": "weyl",
+      "conclusion": "The matrix-entry description represents the sum of basis outer products in Equation Seven, with phase exponent given by row times the first label.",
+      "definitions": "The root uses the positive complex exponential phase. In row q the nonzero entry lies in the column obtained by adding the shift modulo the dimension.",
+      "dependencies": "The complex exponential and finite index arithmetic implement the Weyl convention without any choices of a separate basis or normalization.",
+      "hypotheses": "The dimension is at least two, so division by it and the residue indexing have the intended local-dimension meaning.",
+      "nonvacuity": "Each row has a selected residue column and an exponential coefficient. The corresponding operators are defined for every allowed label.",
+      "quantifiers": "The two Weyl labels and the row and column indices all range independently over the finite local basis.",
+      "scope_and_credit": "The positive sign of the phase and the placement of the shift are those used by Sutter, Popp, and Hiesmayr in Equation Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero index is included. Its coefficient is one on density matrices because its Weyl tensor product is the identity.",
+      "clause": "full-bloch-norm",
+      "conclusion": "The Lean sum is the entrywise one-norm of the full Bloch vector defined below Equation Sixteen. The expansion prefactor belongs to the expansion of the state.",
+      "definitions": "The trace is taken after multiplying the density matrix by the adjoint of the Weyl tensor product, and the real sum takes the complex modulus of each trace.",
+      "dependencies": "The adjoint, multiplication, trace and complex norm are applied to the same matrix types as in the frozen definitions.",
+      "hypotheses": "The coefficient formula is defined for any bipartite matrix and is used on the density-matrix domain in the criterion.",
+      "nonvacuity": "The sum is finite in each dimension. Its identity contribution gives a fixed term, and the witness condition tests strict exceedance of the entire sum.",
+      "quantifiers": "All four Weyl indices independently range over the common local dimension, so the sum includes every coefficient.",
+      "scope_and_credit": "Section Six refers to the full vector from Equation Sixteen. Theorem Four dot One treats the Bell-diagonal subfamily and motivates this norm criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is outside the strict trigger. Both mixed states and pure states may be inputs, regardless of Bell diagonality.",
+      "clause": "soundness",
+      "conclusion": "Strict exceedance implies entanglement, equivalently each separable density matrix has norm at most the threshold.",
+      "definitions": "Exceedance compares a real threshold with the full Bloch norm. For a density matrix, failure of separability is the definition of entanglement.",
+      "dependencies": "This direction follows the form of Equation Twenty-One. The known sufficient separability criterion cited in Section Six has a different premise and conclusion.",
+      "hypotheses": "The matrix must have trace one and be positive semidefinite, and its norm must be strictly greater than the threshold.",
+      "nonvacuity": "Soundness alone could hold at a universal upper bound. The second conjunct demands a physical state with norm above the same threshold.",
+      "quantifiers": "The threshold is chosen first within each dimension. The implication then ranges over all bipartite density matrices in that dimension.",
+      "scope_and_credit": "The general question is posed by the paper authors. The fixed Trureturing result establishes this implication in the two-qutrit case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A state attaining the threshold exactly is insufficient. The target allows witnesses of any rank and does not fix a numerical threshold.",
+      "clause": "strict-witness",
+      "conclusion": "At least one legal state reaches the trigger of the sufficient criterion in each common local dimension.",
+      "definitions": "The witness has the identical matrix domain and norm used in the universal clause. Soundness then makes this witness entangled.",
+      "dependencies": "This is an existence requirement on the same finite matrix space and uses the same threshold and norm as the soundness clause.",
+      "hypotheses": "The witness must be positive semidefinite and have trace one, and it must strictly exceed the threshold.",
+      "nonvacuity": "The witness is the explicit mathematical obligation that excludes a vacuous upper threshold, as discussed in Section Six.",
+      "quantifiers": "For every allowed dimension the same threshold that works in the universal clause must admit an existential density-matrix witness.",
+      "scope_and_credit": "Section Six motivates strict exceedance by discussing its naive threshold. The archived pure-state witness is specific to dimension three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5015e611210a8334e4248eeb4637da9f6fc0c414fb3b72a5c26c000644d09235",
+  "repository": "lean4human/L4H-20261211-195348-0B27-WeylBlochEntanglementCriterionInArbitraryDimension",
+  "reviewer_operation": "site-review-YuVwWvdO1kg49t6vSBlqfHYAf1ETIooJR3RCXXeRQWo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question is the paragraph beginning Going forward in Section Six, page ten, of the second arXiv version by Tobias C. Sutter, Christopher Popp, and Beatrix C. Hiesmayr. Section Two, the equal-local-dimension context and Weyl definition in Section Three, and the full coefficient formula in Equation Sixteen specify the objects. Theorem Four dot One and the discussion of a vacuous cubic threshold specify the intended strict sufficient direction and the need for a violating state. The frozen wording and Lean cover both obligations for every dimension. The adjacent PPT extension and the dimension-three numerical observation have their own scopes. The archived Trureturing result covers dimension three and is cited in the saved references as supporting context for the general question.",
+  "source_digest": "ef595ca53f2296c4847219fb0444a3df3991f1f8e532956df224e67af0227bf4",
+  "target_id": "proposition"
+}
