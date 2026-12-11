@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-195348-0B27-WeylBlochEntanglementCriterionInArbitraryDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 2$, does there exist a real threshold $c_d$ satisfying both conditions below?\n\n$$\n\\forall \\rho\\in\\mathcal D_d,\\quad L_d(\\rho)>c_d\\ \\Longrightarrow\\ \\rho\\notin\\mathrm{Sep}_d.\n$$\n\n$$\n\\exists \\rho\\in\\mathcal D_d,\\quad L_d(\\rho)>c_d.\n$$",
+          "title": "Can the Weyl–Bloch one-norm detect entanglement in arbitrary local dimension?",
+          "value": "The question asks whether the sum of moduli of the full Weyl–Bloch coefficients can certify entanglement for some states in every local dimension."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 2$，是否存在一个实数阈值 $c_d$，使以下两个条件同时成立？\n\n$$\n\\forall \\rho\\in\\mathcal D_d,\\quad L_d(\\rho)>c_d\\ \\Longrightarrow\\ \\rho\\notin\\mathrm{Sep}_d.\n$$\n\n$$\n\\exists \\rho\\in\\mathcal D_d,\\quad L_d(\\rho)>c_d.\n$$",
+          "title": "Weyl–Bloch 一范数能否在任意局域维数下检测纠缠？",
+          "value": "此题询问在每个局域维数下，完整 Weyl–Bloch 系数的模之和能否确证某些态具有纠缠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tobias C. Sutter",
+          "Christopher Popp",
+          "Beatrix C. Hiesmayr"
+        ],
+        "locator": "Section Six, page ten, the paragraph beginning “Going forward”. Section Two defines separability. Equation Seven defines the Weyl operators. Equation Sixteen gives the full coefficient expansion. Theorem Four dot One gives the motivating criterion.",
+        "path": "README.md",
+        "prior_credit": "The authors pose the general question and prove the motivating criterion for Bell-diagonal states. Trureturing proves the two-qutrit case for general density matrices.",
+        "revision": "6af6239e9b705814466a01d3e375351af4100f74",
+        "sha256": "ef595ca53f2296c4847219fb0444a3df3991f1f8e532956df224e67af0227bf4"
+      },
+      "state": "preparing",
+      "target_digest": "0a4ed4839d772e0d8c786ba9a17f97941abcba4a0cb155b48f17e4f599be0b59"
+    }
+  }
 }
